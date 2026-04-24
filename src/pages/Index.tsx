@@ -53,8 +53,12 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background bg-gradient-mesh">
-      <header className="border-b border-border/50 backdrop-blur-sm bg-background/60 sticky top-0 z-10">
+    <div className="min-h-screen relative">
+      {/* decorative blurred orbs */}
+      <div className="pointer-events-none absolute top-0 -left-24 w-96 h-96 rounded-full bg-primary/20 blur-3xl animate-float" />
+      <div className="pointer-events-none absolute top-40 -right-24 w-[28rem] h-[28rem] rounded-full bg-accent/15 blur-3xl animate-float" style={{ animationDelay: "1.5s" }} />
+
+      <header className="border-b border-border/40 glass sticky top-0 z-20">
         <div className="container flex items-center justify-between py-4">
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
@@ -81,7 +85,7 @@ const Index = () => {
           </p>
         </section>
 
-        <Card className="max-w-5xl mx-auto p-6 md:p-10 shadow-large border-border/50 bg-gradient-card animate-scale-in">
+        <Card className="relative max-w-5xl mx-auto p-6 md:p-10 shadow-large border-border/40 bg-gradient-card animate-scale-in rounded-2xl overflow-hidden">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Upload */}
             <div>
@@ -158,7 +162,7 @@ const Index = () => {
             { icon: Sparkles, title: "Missing Keywords", desc: "See exactly which terms recruiters search for." },
             { icon: CheckCircle2, title: "Smart Suggestions", desc: "Tailored tips to upgrade your resume fast." },
           ].map((f, i) => (
-            <Card key={i} className="p-5 bg-card/60 border-border/50 hover:shadow-elegant transition-smooth">
+            <Card key={i} className="p-6 glass border-border/40 card-hover rounded-2xl">
               <div className="w-10 h-10 rounded-lg bg-gradient-primary flex items-center justify-center mb-3">
                 <f.icon className="w-5 h-5 text-primary-foreground" />
               </div>
