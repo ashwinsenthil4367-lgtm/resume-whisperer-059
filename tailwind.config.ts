@@ -47,6 +47,15 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        "primary-glow": "hsl(var(--primary-glow))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -81,9 +90,36 @@ export default {
           },
         },
       },
+      backgroundImage: {
+        "gradient-primary": "var(--gradient-primary)",
+        "gradient-hero": "var(--gradient-hero)",
+        "gradient-success": "var(--gradient-success)",
+        "gradient-card": "var(--gradient-card)",
+        "gradient-mesh": "var(--gradient-mesh)",
+      },
+      boxShadow: {
+        elegant: "var(--shadow-md)",
+        glow: "var(--shadow-glow)",
+        soft: "var(--shadow-sm)",
+        large: "var(--shadow-lg)",
+      },
+      keyframes: {
+        ...{
+          "fade-up": {
+            "0%": { opacity: "0", transform: "translateY(12px)" },
+            "100%": { opacity: "1", transform: "translateY(0)" },
+          },
+          "scale-in": {
+            "0%": { opacity: "0", transform: "scale(0.95)" },
+            "100%": { opacity: "1", transform: "scale(1)" },
+          },
+        },
+      } as any,
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-up": "fade-up 0.5s cubic-bezier(0.4,0,0.2,1) both",
+        "scale-in": "scale-in 0.4s cubic-bezier(0.4,0,0.2,1) both",
       },
     },
   },
