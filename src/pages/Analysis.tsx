@@ -27,69 +27,76 @@ const Analysis = () => {
   const { result, fileName } = data;
 
   const verdict =
-    result.score >= 75 ? { label: "Strong Match", tone: "text-success", bg: "bg-success/10" }
-    : result.score >= 50 ? { label: "Moderate Match", tone: "text-warning", bg: "bg-warning/10" }
-    : { label: "Needs Work", tone: "text-destructive", bg: "bg-destructive/10" };
+    result.score >= 75 ? { label: "Strong Match", tone: "text-success", bg: "bg-success/15" }
+    : result.score >= 50 ? { label: "Moderate Match", tone: "text-warning", bg: "bg-warning/15" }
+    : { label: "Needs Work", tone: "text-destructive", bg: "bg-destructive/15" };
 
   return (
-    <div className="min-h-screen relative">
-      <div className="pointer-events-none absolute top-0 -left-24 w-96 h-96 rounded-full bg-primary/15 blur-3xl" />
-      <div className="pointer-events-none absolute top-60 -right-24 w-[28rem] h-[28rem] rounded-full bg-accent/10 blur-3xl" />
+    <div className="min-h-screen relative overflow-hidden bg-dashboard">
+      {/* Decorative gradient orbs */}
+      <div className="pointer-events-none absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-primary/25 blur-3xl" />
+      <div className="pointer-events-none absolute top-1/3 -right-40 w-[32rem] h-[32rem] rounded-full bg-accent/20 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-primary-glow/15 blur-3xl" />
 
-      <header className="border-b border-border/40 glass sticky top-0 z-20">
+      <header className="relative border-b border-white/40 backdrop-blur-xl bg-white/60 sticky top-0 z-20">
         <div className="container flex items-center justify-between py-4">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-glow">
               <Sparkles className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-bold text-lg">ResumeIQ</span>
+            <span className="font-bold text-lg font-display">ResumeIQ</span>
           </Link>
-          <Button variant="ghost" size="sm" onClick={() => nav("/")}>
+          <Button variant="ghost" size="sm" onClick={() => nav("/")} className="rounded-xl">
             <ArrowLeft className="w-4 h-4 mr-1" /> New Analysis
           </Button>
         </div>
       </header>
 
-      <main className="container py-10 max-w-6xl">
-        <div className="mb-8 animate-fade-up">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3 uppercase tracking-wider">
+      <main className="relative container py-12 max-w-6xl">
+        {/* Title */}
+        <div className="mb-10 text-center animate-fade-up">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white/60 text-primary text-xs font-semibold mb-4 uppercase tracking-[0.2em] shadow-soft">
             <Sparkles className="w-3 h-3" /> Report Ready
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-2 font-display">Analysis Results</h1>
-          <p className="text-muted-foreground flex items-center gap-2">
+          <h1 className="text-4xl md:text-6xl font-bold mb-3 font-display tracking-tight bg-gradient-hero bg-clip-text text-transparent">
+            Analysis Dashboard
+          </h1>
+          <p className="text-muted-foreground flex items-center justify-center gap-2 text-sm">
             <FileText className="w-4 h-4" /> {fileName}
           </p>
         </div>
 
-        {/* Top row */}
-        <div className="grid md:grid-cols-3 gap-5 mb-6">
-          <Card className="md:col-span-1 p-8 flex flex-col items-center justify-center bg-gradient-card border-border/40 shadow-large rounded-2xl animate-scale-in card-hover">
+        {/* Hero ATS Score - centered */}
+        <div className="flex justify-center mb-8 animate-scale-in">
+          <Card className="relative w-full max-w-md p-10 flex flex-col items-center justify-center bg-white border-0 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.15)] hover:shadow-[0_30px_80px_-20px_rgba(15,23,42,0.25)] transition-all duration-500 hover:-translate-y-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-6">Overall ATS Score</p>
             <ScoreCircle score={result.score} />
-            <Badge className={`mt-6 ${verdict.bg} ${verdict.tone} hover:${verdict.bg} border-0 font-semibold px-4 py-1.5 text-sm rounded-full`}>
+            <Badge className={`mt-8 ${verdict.bg} ${verdict.tone} hover:${verdict.bg} border-0 font-semibold px-5 py-2 text-sm rounded-full`}>
               {verdict.label}
             </Badge>
           </Card>
+        </div>
 
-          <div className="md:col-span-2 grid grid-cols-2 gap-5">
-            <StatCard icon={Target} label="Keywords Matched" value={`${result.matchedKeywords.length}/${result.totalJdKeywords}`} accent />
-            <StatCard icon={XCircle} label="Missing Keywords" value={result.missingKeywords.length} />
-            <StatCard icon={FileText} label="Resume Words" value={result.resumeWordCount} />
-            <StatCard icon={TrendingUp} label="JD Words" value={result.jdWordCount} />
-          </div>
+        {/* Stats row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
+          <StatCard icon={Target} label="Keywords Matched" value={`${result.matchedKeywords.length}/${result.totalJdKeywords}`} accent />
+          <StatCard icon={XCircle} label="Missing Keywords" value={result.missingKeywords.length} tone="destructive" />
+          <StatCard icon={FileText} label="Resume Words" value={result.resumeWordCount} />
+          <StatCard icon={TrendingUp} label="JD Words" value={result.jdWordCount} />
         </div>
 
         {/* Keywords */}
-        <div className="grid md:grid-cols-2 gap-5 mb-6">
-          <Card className="p-6 bg-gradient-card border-border/40 shadow-soft rounded-2xl card-hover">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-success/15 flex items-center justify-center ring-1 ring-success/20">
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <Card className="p-7 bg-white border-0 rounded-3xl shadow-[0_15px_50px_-15px_rgba(15,23,42,0.12)] hover:shadow-[0_25px_60px_-15px_rgba(34,197,94,0.25)] hover:-translate-y-1 transition-all duration-500">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-11 h-11 rounded-2xl bg-success/15 flex items-center justify-center ring-1 ring-success/30">
                 <CheckCircle2 className="w-5 h-5 text-success" />
               </div>
               <div>
-                <h2 className="font-semibold font-display">Matched Keywords</h2>
+                <h2 className="font-bold font-display text-lg">Matched Keywords</h2>
                 <p className="text-xs text-muted-foreground">Found in your resume</p>
               </div>
-              <span className="ml-auto text-2xl font-bold text-success tabular-nums">{result.matchedKeywords.length}</span>
+              <span className="ml-auto text-3xl font-bold font-display text-success tabular-nums">{result.matchedKeywords.length}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {result.matchedKeywords.length === 0 && (
@@ -98,7 +105,7 @@ const Analysis = () => {
               {result.matchedKeywords.map((k) => (
                 <Badge
                   key={k}
-                  className="bg-success/10 text-success hover:bg-success/20 border border-success/20 font-medium rounded-full px-3 py-1 transition-all hover:-translate-y-0.5 hover:shadow-soft"
+                  className="bg-success text-white hover:bg-success/90 border-0 font-medium rounded-full px-3.5 py-1.5 transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-5px_hsl(var(--success)/0.5)]"
                 >
                   <CheckCircle2 className="w-3 h-3 mr-1" /> {k}
                 </Badge>
@@ -106,16 +113,16 @@ const Analysis = () => {
             </div>
           </Card>
 
-          <Card className="p-6 bg-gradient-card border-border/40 shadow-soft rounded-2xl card-hover">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-destructive/15 flex items-center justify-center ring-1 ring-destructive/20">
+          <Card className="p-7 bg-white border-0 rounded-3xl shadow-[0_15px_50px_-15px_rgba(15,23,42,0.12)] hover:shadow-[0_25px_60px_-15px_rgba(239,68,68,0.25)] hover:-translate-y-1 transition-all duration-500">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-11 h-11 rounded-2xl bg-destructive/15 flex items-center justify-center ring-1 ring-destructive/30">
                 <XCircle className="w-5 h-5 text-destructive" />
               </div>
               <div>
-                <h2 className="font-semibold font-display">Missing Keywords</h2>
+                <h2 className="font-bold font-display text-lg">Missing Keywords</h2>
                 <p className="text-xs text-muted-foreground">Add these to your resume</p>
               </div>
-              <span className="ml-auto text-2xl font-bold text-destructive tabular-nums">{result.missingKeywords.length}</span>
+              <span className="ml-auto text-3xl font-bold font-display text-destructive tabular-nums">{result.missingKeywords.length}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {result.missingKeywords.length === 0 && (
@@ -124,7 +131,7 @@ const Analysis = () => {
               {result.missingKeywords.map((k) => (
                 <Badge
                   key={k}
-                  className="bg-destructive/10 text-destructive hover:bg-destructive/20 border border-destructive/20 font-medium rounded-full px-3 py-1 transition-all hover:-translate-y-0.5 hover:shadow-soft"
+                  className="bg-destructive text-white hover:bg-destructive/90 border-0 font-medium rounded-full px-3.5 py-1.5 transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-5px_hsl(var(--destructive)/0.5)]"
                 >
                   <XCircle className="w-3 h-3 mr-1" /> {k}
                 </Badge>
@@ -134,19 +141,19 @@ const Analysis = () => {
         </div>
 
         {/* Sections + Suggestions */}
-        <div className="grid md:grid-cols-5 gap-5">
-          <Card className="md:col-span-2 p-6 bg-gradient-card border-border/40 shadow-soft rounded-2xl card-hover">
-            <h2 className="font-semibold mb-4 font-display">Resume Sections</h2>
+        <div className="grid md:grid-cols-5 gap-6">
+          <Card className="md:col-span-2 p-7 bg-white border-0 rounded-3xl shadow-[0_15px_50px_-15px_rgba(15,23,42,0.12)] hover:shadow-[0_25px_60px_-15px_rgba(15,23,42,0.18)] hover:-translate-y-1 transition-all duration-500">
+            <h2 className="font-bold mb-5 font-display text-lg">Resume Sections</h2>
             <ul className="space-y-3">
               {result.sectionsFound.map((s) => (
-                <li key={s.name} className="flex items-center justify-between text-sm py-1.5 border-b border-border/40 last:border-0">
+                <li key={s.name} className="flex items-center justify-between text-sm py-2 border-b border-border/40 last:border-0">
                   <span className="font-medium">{s.name}</span>
                   {s.present ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-success bg-success/10 px-2 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-success bg-success/10 px-2.5 py-1 rounded-full">
                       <CheckCircle2 className="w-3 h-3" /> Found
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
                       <XCircle className="w-3 h-3" /> Missing
                     </span>
                   )}
@@ -155,12 +162,12 @@ const Analysis = () => {
             </ul>
           </Card>
 
-          <Card className="md:col-span-3 p-6 bg-gradient-card border-border/40 shadow-soft rounded-2xl card-hover">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center ring-1 ring-primary/20">
+          <Card className="md:col-span-3 p-7 bg-white border-0 rounded-3xl shadow-[0_15px_50px_-15px_rgba(15,23,42,0.12)] hover:shadow-[0_25px_60px_-15px_rgba(99,102,241,0.2)] hover:-translate-y-1 transition-all duration-500">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-11 h-11 rounded-2xl bg-primary/15 flex items-center justify-center ring-1 ring-primary/20">
                 <Lightbulb className="w-5 h-5 text-primary" />
               </div>
-              <h2 className="font-semibold font-display">Improvement Suggestions</h2>
+              <h2 className="font-bold font-display text-lg">Improvement Suggestions</h2>
             </div>
             <ul className="space-y-4">
               {result.suggestions.map((s, i) => (
@@ -189,10 +196,18 @@ const Analysis = () => {
   );
 };
 
-const StatCard = ({ icon: Icon, label, value, accent }: { icon: any; label: string; value: any; accent?: boolean }) => (
-  <Card className="p-5 bg-gradient-card border-border/40 shadow-soft rounded-2xl card-hover">
-    <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${accent ? "bg-gradient-primary shadow-glow" : "bg-muted"}`}>
-      <Icon className={`w-5 h-5 ${accent ? "text-primary-foreground" : "text-muted-foreground"}`} />
+const StatCard = ({ icon: Icon, label, value, accent, tone }: { icon: any; label: string; value: any; accent?: boolean; tone?: "destructive" }) => (
+  <Card className="p-6 bg-white border-0 rounded-3xl shadow-[0_15px_40px_-15px_rgba(15,23,42,0.12)] hover:shadow-[0_25px_50px_-15px_rgba(15,23,42,0.2)] hover:-translate-y-1 transition-all duration-500">
+    <div className={`w-11 h-11 rounded-2xl flex items-center justify-center mb-4 ${
+      accent ? "bg-gradient-primary shadow-glow" :
+      tone === "destructive" ? "bg-destructive/15 ring-1 ring-destructive/30" :
+      "bg-muted"
+    }`}>
+      <Icon className={`w-5 h-5 ${
+        accent ? "text-primary-foreground" :
+        tone === "destructive" ? "text-destructive" :
+        "text-muted-foreground"
+      }`} />
     </div>
     <p className="text-3xl font-bold font-display tabular-nums">{value}</p>
     <p className="text-xs text-muted-foreground mt-1 font-medium">{label}</p>
